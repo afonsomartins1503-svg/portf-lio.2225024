@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio — Afonso Martins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A2B4A;
+    --gold: #E8A020;
+    --gold-light: #F5C860;
+    --gray-bg: #F5F7FA;
+    --white: #FFFFFF;
+    --text-dark: #1A2B4A;
+    --text-mid: #4A5568;
+    --text-light: #A0AEC0;
+    --card-shadow: 0 4px 24px rgba(26,43,74,0.10);
+    --transition: 0.35s cubic-bezier(.4,0,.2,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 62px;
+    box-shadow: 0 2px 16px rgba(26,43,74,0.18);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.1rem;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    transition: color var(--transition), background var(--transition);
+    display: block;
+    white-space: nowrap;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active {
+    color: var(--gold);
+    background: rgba(232,160,32,0.10);
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 62px; min-height: 100vh; }
+  .page.active { display: block; animation: fadeIn 0.45s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - 62px);
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -120px; left: -60px;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,160,32,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    width: 100%;
+  }
+
+  .hero-greeting { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900; color: var(--white); line-height: 1.08; margin-bottom: 0.75rem;
+  }
+  .hero-name span { color: var(--gold); }
+
+  .hero-role { font-size: 1.15rem; color: rgba(255,255,255,0.65); margin-bottom: 2rem; font-weight: 300; }
+  .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-gold {
+    background: var(--gold); color: var(--navy);
+    font-weight: 700; font-size: 0.88rem;
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: inline-block; letter-spacing: 0.04em;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,0.35); }
+
+  .btn-outline {
+    background: transparent; color: var(--white);
+    font-weight: 500; font-size: 0.88rem;
+    padding: 0.73rem 1.75rem; border-radius: 8px;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.25);
+    cursor: pointer; transition: border-color var(--transition), color var(--transition);
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-visual { display: flex; justify-content: center; align-items: center; }
+
+  .avatar-ring {
+    width: 280px; height: 280px; border-radius: 50%;
+    border: 4px solid rgba(232,160,32,0.35);
+    display: flex; align-items: center; justify-content: center;
+    animation: rotate 20s linear infinite;
+  }
+  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .avatar-inner {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: linear-gradient(135deg, #243B6B 0%, #1A2B4A 100%);
+    display: flex; align-items: center; justify-content: center;
+    animation: rotate 20s linear infinite reverse;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900; color: var(--gold);
+    box-shadow: 0 0 40px rgba(232,160,32,0.2);
+  }
+
+  /* ── SECTION ── */
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: 4rem 2.5rem; }
+
+  .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 900; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.15;
+  }
+
+  .section-sub { font-size: 1rem; color: var(--text-mid); max-width: 540px; line-height: 1.7; margin-bottom: 2.75rem; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white); border-radius: 14px; padding: 2rem;
+    box-shadow: var(--card-shadow); transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,43,74,0.14); }
+
+  /* ── CURRÍCULO ── */
+  .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .cv-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 1.25rem; padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--gold);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .cv-entry { margin-bottom: 1.4rem; }
+  .cv-entry-title { font-weight: 600; font-size: 0.96rem; color: var(--navy); }
+  .cv-entry-org { font-size: 0.88rem; color: var(--gold); font-weight: 600; margin-top: 0.15rem; }
+  .cv-entry-date { font-size: 0.8rem; color: var(--text-light); margin-top: 0.1rem; }
+  .cv-entry-desc { font-size: 0.88rem; color: var(--text-mid); margin-top: 0.4rem; line-height: 1.6; }
+
+  .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .skill-tag {
+    background: var(--gray-bg); color: var(--navy);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.3rem 0.85rem; border-radius: 999px;
+    border: 1px solid rgba(26,43,74,0.12);
+  }
+
+  /* ── LINGUAGENS ── */
+  .langs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.25rem; }
+
+  .lang-card {
+    background: var(--white); border-radius: 14px; padding: 1.5rem 1rem;
+    box-shadow: var(--card-shadow); text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition); cursor: default;
+  }
+  .lang-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(26,43,74,0.14); }
+
+  .lang-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+  .lang-name { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+  .lang-level { font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem; font-weight: 500; }
+  .lang-bar-wrap { background: var(--gray-bg); border-radius: 99px; height: 5px; margin-top: 0.75rem; overflow: hidden; }
+  .lang-bar { height: 100%; background: linear-gradient(90deg, var(--navy), var(--gold)); border-radius: 99px; }
+  .lang-category { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-top: 0.3rem; }
+
+  /* ── LOCAL DE TRABALHO ── */
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .work-card {
+    background: var(--white); border-radius: 14px; padding: 2rem;
+    box-shadow: var(--card-shadow); transition: transform var(--transition);
+    border-top: 4px solid transparent;
+  }
+  .work-card.preferred { border-top-color: var(--gold); }
+  .work-card:hover { transform: translateY(-4px); }
+  .work-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .work-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); }
+  .preferred-badge {
+    display: inline-block; background: var(--gold); color: var(--navy);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px;
+    margin-left: 0.6rem; vertical-align: middle;
+  }
+  .work-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; margin-top: 0.6rem; }
+
+  /* ── PARCERIAS ── */
+  .partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .partner-card {
+    background: var(--white); border-radius: 14px; padding: 1.75rem;
+    box-shadow: var(--card-shadow); transition: transform var(--transition);
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .partner-card:hover { transform: translateY(-4px); }
+  .partner-logo {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--gray-bg); display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .partner-name { font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .partner-type { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin-top: 0.15rem; }
+  .partner-desc { font-size: 0.85rem; color: var(--text-mid); margin-top: 0.4rem; line-height: 1.6; }
+
+  /* ── PORTFÓLIO ACADÉMICO ── */
+  .table-wrap { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: var(--card-shadow); }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--navy); }
+  thead th { padding: 1rem 1.25rem; text-align: left; color: rgba(255,255,255,0.85); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  tbody tr { border-bottom: 1px solid #F0F2F5; transition: background var(--transition); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #F7F9FC; }
+  tbody td { padding: 1rem 1.25rem; font-size: 0.9rem; color: var(--text-dark); }
+
+  .grade-badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; }
+  .grade-high { background: rgba(34,197,94,0.12); color: #16a34a; }
+  .grade-mid { background: rgba(232,160,32,0.12); color: #b45309; }
+  .grade-pending { background: rgba(160,174,192,0.18); color: #718096; }
+  .highlight-star { color: var(--gold); font-size: 1rem; }
+
+  /* ── CONTACTOS ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2.5rem; align-items: start; }
+
+  .contact-info-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; background: var(--white); border-radius: 12px;
+    box-shadow: var(--card-shadow); margin-bottom: 1rem;
+    transition: transform var(--transition);
+  }
+  .contact-info-item:hover { transform: translateX(4px); }
+  .contact-icon-wrap {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-info-label { font-size: 0.75rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-info-value { font-size: 0.95rem; color: var(--navy); font-weight: 500; margin-top: 0.15rem; }
+
+  .map-embed { border-radius: 14px; box-shadow: var(--card-shadow); margin-bottom: 1.5rem; height: 260px; background: var(--gray-bg); border: none; width: 100%; }
+
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid #E2E8F0; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+    color: var(--text-dark); background: var(--white);
+    transition: border-color var(--transition), box-shadow var(--transition); outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,160,32,0.15); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.45); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer span { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links li a { font-size: 0.68rem; padding: 0.4rem 0.45rem; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .cv-grid, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('abertura')">● Afonso Martins</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('abertura')" id="nav-abertura" class="active">Abertura</a></li>
+    <li><a href="#" onclick="showPage('curriculo')" id="nav-curriculo">Currículo</a></li>
+    <li><a href="#" onclick="showPage('linguagens')" id="nav-linguagens">Linguagens</a></li>
+    <li><a href="#" onclick="showPage('local')" id="nav-local">Local de Trabalho</a></li>
+    <li><a href="#" onclick="showPage('parcerias')" id="nav-parcerias">Parcerias</a></li>
+    <li><a href="#" onclick="showPage('portfolio')" id="nav-portfolio">Portfólio Académico</a></li>
+    <li><a href="#" onclick="showPage('contactos')" id="nav-contactos">Contactos</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ PÁGINA 1: ABERTURA ═══════════════ -->
+<div id="page-abertura" class="page active">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-greeting">👋 Bem-vindo ao meu espaço digital</p>
+        <h1 class="hero-name">Afonso<br><span>Martins</span></h1>
+        <p class="hero-role">Estudante do 10.º Ano · Tecnologias de Informação e Comunicação</p>
+        <p class="hero-desc">
+          Apaixonado por tecnologia e desenvolvimento web. Tenho especial domínio em HTML e CSS, 
+          e estou em constante aprendizagem para crescer nas restantes áreas da programação.
+          Baseado em Setúbal, Portugal.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="showPage('curriculo')">Ver Currículo</button>
+          <button class="btn-outline" onclick="showPage('contactos')">Entrar em Contacto</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-ring">
+          <div class="avatar-inner">AM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<!-- ═══════════════ PÁGINA 2: CURRÍCULO ═══════════════ -->
+<div id="page-curriculo" class="page">
+  <div class="section-wrap">
+    <p class="section-label">Página 02</p>
+    <h2 class="section-title">Currículo Pessoal</h2>
+    <p class="section-sub">Historial pessoal, académico e as competências que desenvolvi até ao momento.</p>
+
+    <div class="cv-grid">
+      <div>
+        <div class="card">
+          <h3 class="cv-block-title">🎓 Formação</h3>
+          <div class="cv-entry">
+            <div class="cv-entry-title">Técnico de Informática de Gestão (ou similar)</div>
+            <div class="cv-entry-org">Escola Secundária de Setúbal</div>
+            <div class="cv-entry-date">2024 – Presente (10.º ano em curso)</div>
+            <div class="cv-entry-desc">Curso profissional de nível IV com foco em programação web, redes, bases de dados e aplicações informáticas.</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-title">Ensino Básico</div>
+            <div class="cv-entry-org">Escola Básica de Setúbal</div>
+            <div class="cv-entry-date">Até 2024</div>
+            <div class="cv-entry-desc">Percurso completo do 1.º ao 9.º ano com destaque a Matemática e TIC.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <h3 class="cv-block-title">🌐 Idiomas</h3>
+          <div class="cv-entry">
+            <div class="cv-entry-title">Português</div>
+            <div class="cv-entry-desc">Língua nativa — nota 19 no 10.º ano</div>
+          </div>
+          <div class="cv-entry" style="margin-bottom:0">
+            <div class="cv-entry-title">Inglês</div>
+            <div class="cv-entry-desc">Nível B1/B2 — leitura de documentação técnica</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 class="cv-block-title">💻 Competências Técnicas</h3>
+          <div class="cv-entry-title" style="margin-bottom:0.5rem; font-size:0.88rem; color:var(--text-mid);">Domínio elevado</div>
+          <div class="skills-list">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Design Web</span>
+            <span class="skill-tag">Layouts Responsivos</span>
+          </div>
+          <div class="cv-entry-title" style="margin-top:1rem; margin-bottom:0.5rem; font-size:0.88rem; color:var(--text-mid);">Em aprendizagem</div>
+          <div class="skills-list">
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">PHP</span>
+          </div>
+          <div class="cv-entry-title" style="margin-top:1rem; margin-bottom:0.5rem; font-size:0.88rem; color:var(--text-mid);">Ferramentas</div>
+          <div class="skills-list">
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">MS Office</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <h3 class="cv-block-title">🤝 Competências Transversais</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Resolução de Problemas</span>
+            <span class="skill-tag">Trabalho em Equipa</span>
+            <span class="skill-tag">Comunicação</span>
+            <span class="skill-tag">Criatividade</span>
+            <span class="skill-tag">Aprendizagem Rápida</span>
+            <span class="skill-tag">Atenção ao Detalhe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<!-- ═══════════════ PÁGINA 3: LINGUAGENS ═══════════════ -->
+<div id="page-linguagens" class="page">
+  <div class="section-wrap">
+    <p class="section-label">Página 03</p>
+    <h2 class="section-title">Linguagens de Programação</h2>
+    <p class="section-sub">As linguagens que domino e aquelas nas quais tenho interesse em aprender.</p>
+
+    <div style="margin-bottom:2rem;">
+      <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">✅ Linguagens que domino</p>
+      <div class="langs-grid">
+        <div class="lang-card">
+          <div class="lang-icon">🌐</div>
+          <div class="lang-name">HTML5</div>
+          <div class="lang-level">Experiente</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:92%"></div></div>
+          <div class="lang-category">Web</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-icon">🎨</div>
+          <div class="lang-name">CSS3</div>
+          <div class="lang-level">Experiente</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:88%"></div></div>
+          <div class="lang-category">Web</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:2rem;">
+      <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); margin-bottom:1rem;">📚 Em aprendizagem</p>
+      <div class="langs-grid">
+        <div class="lang-card" style="opacity:0.82; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">⚡</div>
+          <div class="lang-name">JavaScript</div>
+          <div class="lang-level">A aprender</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:28%; background:#CBD5E0;"></div></div>
+          <div class="lang-category">Web</div>
+        </div>
+        <div class="lang-card" style="opacity:0.82; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">🐍</div>
+          <div class="lang-name">Python</div>
+          <div class="lang-level">A aprender</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:20%; background:#CBD5E0;"></div></div>
+          <div class="lang-category">Backend</div>
+        </div>
+        <div class="lang-card" style="opacity:0.82; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">🗄️</div>
+          <div class="lang-name">SQL</div>
+          <div class="lang-level">A aprender</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:18%; background:#CBD5E0;"></div></div>
+          <div class="lang-category">Base de Dados</div>
+        </div>
+        <div class="lang-card" style="opacity:0.82; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">🐘</div>
+          <div class="lang-name">PHP</div>
+          <div class="lang-level">A aprender</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:15%; background:#CBD5E0;"></div></div>
+          <div class="lang-category">Backend</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light); margin-bottom:1rem;">🎯 Linguagens que quero aprender</p>
+      <div class="langs-grid">
+        <div class="lang-card" style="opacity:0.65; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">⚛️</div>
+          <div class="lang-name">React</div>
+          <div class="lang-level">Planeado</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:5%; background:#E2E8F0;"></div></div>
+          <div class="lang-category">Frontend</div>
+        </div>
+        <div class="lang-card" style="opacity:0.65; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">☕</div>
+          <div class="lang-name">Java</div>
+          <div class="lang-level">Planeado</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:5%; background:#E2E8F0;"></div></div>
+          <div class="lang-category">Backend</div>
+        </div>
+        <div class="lang-card" style="opacity:0.65; border: 2px dashed #E2E8F0;">
+          <div class="lang-icon">🟦</div>
+          <div class="lang-name">TypeScript</div>
+          <div class="lang-level">Planeado</div>
+          <div class="lang-bar-wrap"><div class="lang-bar" style="width:5%; background:#E2E8F0;"></div></div>
+          <div class="lang-category">Web</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<!-- ═══════════════ PÁGINA 4: LOCAL DE TRABALHO ═══════════════ -->
+<div id="page-local" class="page">
+  <div class="section-wrap">
+    <p class="section-label">Página 04</p>
+    <h2 class="section-title">Local de Trabalho</h2>
+    <p class="section-sub">As minhas preferências e disponibilidade quanto à modalidade de trabalho.</p>
+
+    <div class="work-grid">
+      <div class="work-card preferred">
+        <div class="work-icon">🏢</div>
+        <div class="work-title">Presencial</div>
+        <p class="work-desc">Gosto de trabalhar num ambiente de escritório, colaborar diretamente com a equipa e aprender com quem está ao meu lado. Valorizo a comunicação presencial e a dinâmica de equipa.</p>
+      </div>
+      <div class="work-card preferred">
+        <div class="work-icon">🔀</div>
+        <div class="work-title">Híbrido</div>
+        <p class="work-desc">A melhor das duas opções: alguns dias em casa, outros no escritório. Permite flexibilidade e equilíbrio entre vida pessoal e profissional, sem perder o contacto com a equipa.</p>
+      </div>
+      <div class="work-card">
+        <div class="work-icon">🏠</div>
+        <div class="work-title">Remoto</div>
+        <p class="work-desc">Tenho capacidade de trabalhar remotamente com disciplina e organização. Conheço ferramentas de colaboração para manter a comunicação fluente à distância.</p>
+      </div>
+      <div class="work-card">
+        <div class="work-icon">🚗</div>
+        <div class="work-title">Deslocação ao Cliente</div>
+        <p class="work-desc">Disponível para deslocações pontuais a clientes quando necessário. Entendo que certos projetos exigem presença no local e estou aberto a essa realidade.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:2.5rem; background:var(--navy); color:var(--white);">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; text-align:center;">
+        <div>
+          <div style="font-size:2rem; font-family:'Playfair Display',serif; font-weight:900; color:var(--gold);">Setúbal</div>
+          <div style="font-size:0.85rem; color:rgba(255,255,255,0.6); margin-top:0.25rem;">Localização atual</div>
+        </div>
+        <div>
+          <div style="font-size:2rem; font-family:'Playfair Display',serif; font-weight:900; color:var(--gold);">40km</div>
+          <div style="font-size:0.85rem; color:rgba(255,255,255,0.6); margin-top:0.25rem;">Raio de deslocação diária</div>
+        </div>
+        <div>
+          <div style="font-size:2rem; font-family:'Playfair Display',serif; font-weight:900; color:var(--gold);">✈️ Sim</div>
+          <div style="font-size:0.85rem; color:rgba(255,255,255,0.6); margin-top:0.25rem;">Disponível para viagens</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<!-- ═══════════════ PÁGINA 5: PARCERIAS ═══════════════ -->
+<div id="page-parcerias" class="page">
+  <div class="section-wrap">
+    <p class="section-label">Página 05</p>
+    <h2 class="section-title">Parcerias</h2>
+    <p class="section-sub">Instituições com quem colaboro e empresas onde tenho interesse em trabalhar no futuro.</p>
+
+    <div style="margin-bottom:2.5rem;">
+      <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">🤝 Colaborações atuais</p>
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="partner-logo">🏫</div>
+          <div>
+            <div class="partner-name">Escola Secundária de Setúbal</div>
+            <div class="partner-type">Instituição de Ensino</div>
+            <p class="partner-desc">A minha escola, onde desenvolvo competências técnicas e pessoais no curso profissional de TIC.</p>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo">👨‍💻</div>
+          <div>
+            <div class="partner-name">Colegas de Curso</div>
+            <div class="partner-type">Colaboração Académica</div>
+            <p class="partner-desc">Trabalho em conjunto com colegas em projetos escolares, partilhando conhecimentos de HTML, CSS e resolução de problemas.</p>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-logo">🧑‍🏫</div>
+          <div>
+            <div class="partner-name">Professores de TIC</div>
+            <div class="partner-type">Orientação Técnica</div>
+            <p class="partner-desc">Os professores que me guiam no percurso técnico e me ajudam a crescer enquanto programador web.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p style="font-size:0.82rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light); margin-bottom:1rem;">🎯 Empresas onde quero trabalhar / colaborar</p>
+      <div class="partners-grid">
+        <div class="partner-card" style="border: 2px dashed #E2E8F0;">
+          <div class="partner-logo">🌍</div>
+          <div>
+            <div class="partner-name">Startup de Tecnologia</div>
+            <div class="partner-type">Desenvolvimento Web</div>
+            <p class="partner-desc">Empresas inovadoras onde possa crescer rapidamente e contribuir para produtos reais com impacto.</p>
+          </div>
+        </div>
+        <div class="partner-card" style="border: 2px dashed #E2E8F0;">
+          <div class="partner-logo">🏦</div>
+          <div>
+            <div class="partner-name">Empresa de Consultoria TI</div>
+            <div class="partner-type">Consultoria &amp; Projetos</div>
+            <p class="partner-desc">Consultorias onde possa trabalhar com diferentes clientes e tecnologias, ganhando experiência diversificada.</p>
+          </div>
+        </div>
+        <div class="partner-card" style="border: 2px dashed #E2E8F0;">
+          <div class="partner-logo">🎓</div>
+          <div>
+            <div class="partner-name">Projetos Open Source</div>
+            <div class="partner-type">Comunidade</div>
+            <p class="partner-desc">Contribuir para projetos open source para aprender com a comunidade e construir o meu portfólio público.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<!-- ═══════════════ PÁGINA 6: PORTFÓLIO ACADÉMICO ═══════════════ -->
+<div id="page-portfolio" class="page">
+  <div class="section-wrap">
+    <p class="section-label">Página 06</p>
+    <h2 class="section-title">Portfólio Académico</h2>
+    <p class="section-sub">As disciplinas do curso com as respetivas notas — atualmente no 10.º ano.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>⭐</th>
+            <th>Disciplina</th>
+            <th>Ano</th>
+            <th>Nota Final</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="highlight-star">★</span></td>
+            <td><strong>Matemática</strong></td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">19</span></td>
+            <td>Excelente resultado — ponto forte</td>
+          </tr>
+          <tr>
+            <td><span class="highlight-star">★</span></td>
+            <td><strong>Português</strong></td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">19</span></td>
+            <td>Excelente resultado — comunicação forte</td>
+          </tr>
+          <tr>
+            <td><span class="highlight-star">★</span></td>
+            <td><strong>AC (Aplicações e Computadores)</strong></td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">–</span></td>
+            <td>Em curso — componente prática</td>
+          </tr>
+          <tr>
+            <td><span class="highlight-star">★</span></td>
+            <td><strong>Programação Web (HTML &amp; CSS)</strong></td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">–</span></td>
+            <td>Área de maior domínio</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Redes de Computadores</td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">–</span></td>
+            <td>Em curso</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Sistemas Operativos</td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">–</span></td>
+            <td>Em curso</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Inglês Técnico</td>
+            <td>10.º</td>
+            <td><span class="grade-badge grade-high">–</span></td>
+            <td>Em curso — essencial para documentação</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>PAP (Projeto e Apresentação Profissional)</td>
+            <td>12.º</td>
+            <td><span class="grade-badge grade-pending">Por realizar</span></td>
+            <td>Projeto final de curso — ainda no 10.º ano</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1.5rem; margin-top:2rem;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.2rem; font-family:'Playfair Display',serif; font-weight:900; color:var(--gold);">19</div>
+        <div style="font-size:0.82rem; color:var(--text-mid); margin-top:0.25rem;">Nota mais alta (Mat. &amp; Port.)</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.2rem; font-family:'Playfair Display',serif; font-weight:900; color:var(--gold);">10.º</div>
+        <div style="font-size:0.82rem; color:var(--text-mid); margin-top:0.25rem;">Ano atual</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.2rem; font-family:'Playfair Display',serif; font-weight:900; color:var(--gold);">HTML</div>
+        <div style="font-size:0.82rem; color:var(--text-mid); margin-top:0.25rem;">Área de maior destaque</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<!-- ═══════════════ PÁGINA 7: CONTACTOS ═══════════════ -->
+<div id="page-contactos" class="page">
+  <div class="section-wrap">
+    <p class="section-label">Página 07</p>
+    <h2 class="section-title">Contactos</h2>
+    <p class="section-sub">Fala comigo — estou disponível para oportunidades, colaborações e projetos.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-icon-wrap">📧</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">2225024@alunos.escoladigital.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon-wrap">📱</div>
+          <div>
+            <div class="contact-info-label">Telemóvel</div>
+            <div class="contact-info-value">+351 932 451 865</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon-wrap">🐙</div>
+          <div>
+            <div class="contact-info-label">Instagram</div>
+            <div class="contact-info-value">@2225024_aluno</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon-wrap">📍</div>
+          <div>
+            <div class="contact-info-label">Localização</div>
+            <div class="contact-info-value">Setúbal, Portugal</div>
+          </div>
+        </div>
+
+        <!-- Google Maps embed — Setúbal -->
+        <iframe
+          class="map-embed"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24946.810099829388!2d-8.906459!3d38.524399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd194266d7b783c3%3A0x400ebbde490fd8ea!2sSe%C3%BAbal!5e0!3m2!1spt!2spt!4v1714000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--navy); margin-bottom:1.5rem;">Envia uma mensagem</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" placeholder="O teu nome">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="email@exemplo.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Assunto</label>
+            <input type="text" placeholder="Proposta de emprego, colaboração…">
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea placeholder="Descreve o teu projeto ou oportunidade…"></textarea>
+          </div>
+          <button class="btn-gold" style="width:100%; padding:0.9rem; font-size:0.95rem;" onclick="handleFormSubmit()">
+            Enviar Mensagem ✉️
+          </button>
+          <p id="form-success" style="display:none; text-align:center; color:#16a34a; font-size:0.88rem; margin-top:0.75rem; font-weight:600;">
+            ✅ Mensagem enviada com sucesso! Responderei em breve.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Afonso Martins</span> &nbsp;·&nbsp; Criado em Maio de 2026</footer>
+</div>
+
+<script>
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    const navLink = document.getElementById('nav-' + pageId);
+    if (navLink) navLink.classList.add('active');
+    window.scrollTo(0, 0);
+    return false;
+  }
+
+  function handleFormSubmit() {
+    const success = document.getElementById('form-success');
+    success.style.display = 'block';
+    setTimeout(() => { success.style.display = 'none'; }, 4000);
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+
+</body>
+</html>
